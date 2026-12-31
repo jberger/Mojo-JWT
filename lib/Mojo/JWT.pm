@@ -399,6 +399,8 @@ Olaf Alders (oalders)
 
 Robert Rothenberg (robrwo)
 
+John Breton
+
 =head1 COPYRIGHT AND LICENSE
 
 Copyright (C) 2015 by L</AUTHOR> and L</CONTRIBTORS>.
