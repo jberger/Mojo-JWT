@@ -92,6 +92,23 @@ SKIP: {
 }
 
 {
+    no warnings 'redefine';
+    # secure_compare in Mojolicious <= 9.57 loops over its first argument,
+    # so that argument must be our signature, not the one from the token
+    my @compare_args;
+    my $secure_compare = \&Mojo::Util::secure_compare;
+    local *Mojo::Util::secure_compare = sub { @compare_args = @_; $secure_compare->(@_) };
+
+    my $name = 'compares hmac with our signature first';
+    my $jwt = Mojo::JWT->new(claims => {foo => 'bar'}, secret => 'foo')->encode;
+    my ($head_and_claims) = $jwt =~ /^(.*)\./;
+    my $long_signature = 'QUFB' x 1024;
+    eval { Mojo::JWT->new(secret => 'foo')->decode("$head_and_claims.$long_signature") };
+    like $@, qr/^Failed HS validation/, "$name: long signature fails";
+    is length $compare_args[0], 32, "$name: first argument is our HS256 signature";
+}
+
+{
     my $name = 'raises exception with empty hmac key';
     my $right_secret = 'foo';
     my $bad_secret = '';

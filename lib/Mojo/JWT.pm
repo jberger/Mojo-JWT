@@ -2,7 +2,7 @@ package Mojo::JWT;
 
 use Mojo::Base -base;
 
-our $VERSION = '1.02';
+our $VERSION = '1.03';
 $VERSION = eval $VERSION;
 
 use Scalar::Util ();
@@ -72,7 +72,7 @@ sub decode {
       unless $self->verify_rsa($1, $payload, $signature);
   } elsif ($algo =~ $re_hs) {
     Carp::croak 'Failed HS validation'
-      unless Mojo::Util::secure_compare($signature, $self->sign_hmac($1, $payload));
+      unless Mojo::Util::secure_compare($self->sign_hmac($1, $payload), $signature);
   } else {
     Carp::croak 'Unsupported signing algorithm';
   }
@@ -398,6 +398,8 @@ Cameron Daniel (ccakes)
 Olaf Alders (oalders)
 
 Robert Rothenberg (robrwo)
+
+John Breton
 
 =head1 COPYRIGHT AND LICENSE
 

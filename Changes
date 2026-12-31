@@ -1,5 +1,9 @@
 Revision history for Perl module Mojo::JWT
 
+1.03 2026-12-31
+  - This release contains fixes for security issues, everybody should upgrade!
+  - Prevent denial of service in decode from tokens with very long HMAC signatures (John Breton)
+
 1.02 2026-06-03
   - This release contains fixes for security issues, everybody should upgrade!
   - Improved security of decode to prevent timing side-channel attacks in symmetric signatures
