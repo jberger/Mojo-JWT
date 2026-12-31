@@ -72,7 +72,7 @@ sub decode {
       unless $self->verify_rsa($1, $payload, $signature);
   } elsif ($algo =~ $re_hs) {
     Carp::croak 'Failed HS validation'
-      unless Mojo::Util::secure_compare($signature, $self->sign_hmac($1, $payload));
+      unless Mojo::Util::secure_compare($self->sign_hmac($1, $payload), $signature);
   } else {
     Carp::croak 'Unsupported signing algorithm';
   }
